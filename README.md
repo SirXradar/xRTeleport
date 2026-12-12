@@ -6,8 +6,13 @@ It adds `/tpa`, `/tpahere`, `/tpaccept`, `/tpadeny`, `/tphere`, `/tp` and `/back
 dialogs and MiniMessage messages. It is a drop-in replacement for a TPA plugin and
 works on survival, SMP, skyblock and hub servers.
 
+**[Folia support is built in](#folia-support).** Every player, block and async task
+runs on the scheduler Folia requires, including cross-region teleports.
+
 [![Build](https://github.com/SirXradar/xRTeleport/actions/workflows/build.yml/badge.svg)](https://github.com/SirXradar/xRTeleport/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/SirXradar/xRTeleport?style=flat-square&label=release)](https://github.com/SirXradar/xRTeleport/releases/latest)
+[![Folia Supported](https://img.shields.io/badge/Folia-Supported-5B5EA6?logo=papermc&logoColor=white)](#folia-support)
+[![Software](https://img.shields.io/badge/Supports-Paper%20%7C%20Purpur%20%7C%20Folia-blue)](#folia-support)
 ![Paper](https://img.shields.io/badge/Paper-1.21.x-2f6fed?style=flat-square)
 ![Java](https://img.shields.io/badge/Java-25-f89820?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)
