@@ -1,0 +1,140 @@
+name: xRTeleport
+version: '${version}'
+main: com.sirxradar.xrteleport.xRTeleprt
+description: A modern, modular teleportation suite with requests, warmups, cooldowns, economy, native dialogs and a safety net.
+authors: [ SirXradar ]
+website: https://github.com/SirXradar/xRTeleport
+api-version: '1.21'
+folia-supported: false
+
+dependencies:
+  server:
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true
+
+permissions:
+  xrteleport.*:
+    description: Grants every xRTeleport permission.
+    default: op
+    children:
+      xrteleport.use: true
+      xrteleport.tpa: true
+      xrteleport.tpahere: true
+      xrteleport.tpaccept: true
+      xrteleport.tpadeny: true
+      xrteleport.tptoggle: true
+      xrteleport.tpoffline: true
+      xrteleport.tpacancel: true
+      xrteleport.back: true
+      xrteleport.tphere: true
+      xrteleport.tp: true
+      xrteleport.tp.others: true
+      xrteleport.admin: true
+      xrteleport.bypass.cooldown: true
+      xrteleport.bypass.warmup: true
+      xrteleport.bypass.cost: true
+      xrteleport.bypass.safety: true
+      xrteleport.bypass.toggle: true
+      xrteleport.bypass.limit: true
+  xrteleport.use:
+    description: Parent permission for all player-facing teleport commands.
+    default: true
+  xrteleport.tpa:
+    description: Allows sending /tpa requests.
+    default: true
+    children:
+      xrteleport.use: true
+  xrteleport.tpahere:
+    description: Allows sending /tpahere requests.
+    default: true
+    children:
+      xrteleport.use: true
+  xrteleport.tpaccept:
+    description: Allows accepting incoming teleport requests.
+    default: true
+    children:
+      xrteleport.use: true
+  xrteleport.tpadeny:
+    description: Allows denying incoming teleport requests.
+    default: true
+    children:
+      xrteleport.use: true
+  xrteleport.tptoggle:
+    description: Allows toggling incoming teleport requests.
+    default: true
+    children:
+      xrteleport.use: true
+  xrteleport.tpoffline:
+    description: Allows toggling offline request delivery.
+    default: true
+    children:
+      xrteleport.use: true
+  xrteleport.tpacancel:
+    description: Allows cancelling sent teleport requests.
+    default: true
+    children:
+      xrteleport.use: true
+  xrteleport.back:
+    description: Allows using /back.
+    default: true
+    children:
+      xrteleport.use: true
+  xrteleport.tphere:
+    description: Allows teleporting players to yourself.
+    default: op
+    children:
+      xrteleport.use: true
+  xrteleport.tp:
+    description: Allows teleporting yourself and, with tp.others, other players.
+    default: op
+    children:
+      xrteleport.use: true
+  xrteleport.tp.others:
+    description: Allows teleporting one player to another.
+    default: op
+    children:
+      xrteleport.tp: true
+  xrteleport.admin:
+    description: Grants all administrative xRTeleport commands.
+    default: op
+    children:
+      xrteleport.admin.reload: true
+      xrteleport.admin.debug: true
+      xrteleport.admin.force: true
+      xrteleport.admin.clear: true
+  xrteleport.admin.reload:
+    description: Allows reloading configuration and messages.
+    default: op
+  xrteleport.admin.debug:
+    description: Allows viewing plugin diagnostics.
+    default: op
+  xrteleport.admin.force:
+    description: Allows force-teleporting players.
+    default: op
+  xrteleport.admin.clear:
+    description: Allows clearing player requests and back history.
+    default: op
+  xrteleport.bypass.cooldown:
+    description: Bypasses all teleport cooldowns.
+    default: op
+  xrteleport.bypass.warmup:
+    description: Bypasses teleport warmups.
+    default: op
+  xrteleport.bypass.cost:
+    description: Bypasses teleport costs.
+    default: op
+  xrteleport.bypass.safety:
+    description: Bypasses the safe-location search.
+    default: op
+  xrteleport.bypass.toggle:
+    description: Sends requests even when the receiver disabled them.
+    default: op
+  xrteleport.bypass.limit:
+    description: Bypasses pending request limits.
+    default: op

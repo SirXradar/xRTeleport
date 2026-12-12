@@ -1,0 +1,114 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  xRTeleport  ·  messages
+#
+#  Full MiniMessage support: gradients, rainbow, hover, click, keybinds,
+#  fonts, sprites (<sprite:items:item/emerald>) and player heads
+#  (<head:Notch>). PAPI placeholders are exposed as <papi:player_name>.
+#
+#  Available tags in most messages: <player>, <target>, <sender>, <seconds>,
+#  <amount>, <count>, <world>, <reason>.
+#  Messages prefixed with `actionbar:` are rendered without the prefix.
+# ═══════════════════════════════════════════════════════════════════════════
+
+prefix: "<gradient:#7C3AED:#22D3EE><bold>xRTeleport</bold></gradient> <dark_gray>»</dark_gray> "
+
+error:
+  player-only: "<red>This command can only be used by a player.</red>"
+  no-permission: "<red>You don't have permission to do that.</red>"
+  unknown-player: "<red>No player named <white><target></white> has been seen on this server.</red>"
+  player-offline: "<red><white><target></white> is not online.</red>"
+  self: "<red>You cannot do that to yourself.</red>"
+  world-blocked: "<red>Teleportation is disabled in <white><world></white>.</red>"
+  no-requests: "<red>You have no pending teleport requests.</red>"
+
+request:
+  sent-tpa: "<gray>Request sent to <white><target></white>. <dark_gray>(expires in <seconds>s)</dark_gray>"
+  sent-tpahere: "<gray>Asked <white><target></white> to teleport to you. <dark_gray>(expires in <seconds>s)</dark_gray>"
+  received-tpa: |-
+    <dark_gray>┃</dark_gray> <sprite:items:item/ender_pearl> <white><sender></white> <gray>wants to teleport to you.
+    <dark_gray>┃</dark_gray> <click:run_command:'/tpaccept'><green><bold>✔ Accept</bold></green></click> <dark_gray>·</dark_gray> <click:run_command:'/tpadeny'><red><bold>✖ Deny</bold></red></click> <dark_gray>·</dark_gray> <click:run_command:'/tpacancel'><gray>Cancel yours</gray></click>
+  received-tpahere: |-
+    <dark_gray>┃</dark_gray> <sprite:items:item/ender_eye> <white><sender></white> <gray>wants you to teleport to them.
+    <dark_gray>┃</dark_gray> <click:run_command:'/tpaccept'><green><bold>✔ Accept</bold></green></click> <dark_gray>·</dark_gray> <click:run_command:'/tpadeny'><red><bold>✖ Deny</bold></red></click> <dark_gray>·</dark_gray> <click:run_command:'/tpacancel'><gray>Cancel yours</gray></click>
+  target-disabled: "<red><white><target></white> has teleport requests disabled.</red>"
+  cross-world-blocked: "<red>Cross-world teleport requests are disabled.</red>"
+  target-offline: "<red><white><target></white> is offline and does not accept offline requests.</red>"
+  already-sent: "<red>You already have a pending request with <white><target></white>.</red>"
+  max-pending: "<red>You have too many pending requests. Wait for one to expire.</red>"
+  target-full: "<red><white><target></white> has too many pending requests right now.</red>"
+  accept-not-found: "<red>No pending request from <white><target></white>.</red>"
+  deny-not-found: "<red>No pending request from <white><target></white>.</red>"
+  accepted-sender: "<green><white><target></white> accepted your teleport request.</green>"
+  accepted-target: "<green>Teleport request accepted.</green>"
+  denied-sender: "<red><white><target></white> denied your teleport request.</red>"
+  denied-target: "<gray>Request denied. <dark_gray>» <white><sender></white></dark_gray>"
+  cancelled: "<gray>Cancelled your pending request(s) to <white><target></white>.</gray>"
+  cancelled-all: "<gray>Cancelled <white><count></white> pending request(s).</gray>"
+  cancelled-notify: "<gray><white><sender></white> cancelled their teleport request.</gray>"
+  expired-sender: "<gray>Your teleport request to <white><target></white> expired.</gray>"
+  expired-target: "<gray>The teleport request from <white><sender></white> expired.</gray>"
+  toggle-on: "<green>Incoming teleport requests are now enabled.</green>"
+  toggle-off: "<red>Incoming teleport requests are now disabled.</red>"
+  offline-on: "<green>You will now receive requests while offline.</green>"
+  offline-off: "<red>You will no longer receive requests while offline.</red>"
+  delivered-offline: "<gray><white><sender></white> sent you a teleport request while you were offline.</gray>"
+  receiver-left: "<gray><white><target></white> went offline; your request was cancelled.</gray>"
+
+teleport:
+  success-tpa: "<gradient:#A78BFA:#22D3EE>Teleported to <white><target></white>.</gradient>"
+  success-tpahere: "<gradient:#A78BFA:#22D3EE>Teleported to <white><target></white>.</gradient>"
+  success-back: "<gradient:#A78BFA:#22D3EE>Welcome back.</gradient>"
+  success-tphere: "<gradient:#A78BFA:#22D3EE>Teleported to <white><target></white>.</gradient>"
+  moved-other: "<gray><white><target></white> was teleported.</gray>"
+  success-tp: "<gradient:#A78BFA:#22D3EE>Teleported to <white><target></white>.</gradient>"
+  success-force: "<gradient:#A78BFA:#22D3EE>Teleported to <white><target></white>.</gradient>"
+  failed: "<red>Teleportation failed. You have not been charged.</red>"
+  unsafe: "<red>No safe landing spot could be found near that location.</red>"
+  cancelled-move: "<red>Teleport cancelled — you moved.</red>"
+  cancelled-damage: "<red>Teleport cancelled — you took damage.</red>"
+  cancelled-generic: "<red>Teleport cancelled.</red>"
+  cooldown: "<red>Please wait <white><seconds>s</white> before teleporting again.</red>"
+  warmup-started: "<gray>Teleporting in <white><seconds>s</white>. Don't move.</gray>"
+  warmup-countdown: "<gradient:#A78BFA:#22D3EE>Teleporting in <white><seconds></white>…</gradient>"
+  no-back: "<red>You don't have a previous location to return to.</red>"
+  death-recorded: "<gray>Death location saved. Use <white>/back</white> to return.</gray>"
+  back-world-missing: "<red>The world for that location is no longer loaded.</red>"
+  economy-insufficient: "<red>You need <white><amount></white> to do that.</red>"
+  economy-charged: "<gray>Charged <white><amount></white>.</gray>"
+
+dialog:
+  request-title: "<gradient:#7C3AED:#22D3EE><bold>Teleport Request</bold></gradient>"
+  request-body: |-
+    <white><sender></white> <gray>wants to teleport to you.
+
+    <dark_gray>Request expires in <white><seconds>s</white>.</dark_gray>
+  request-body-here: |-
+    <white><sender></white> <gray>wants you to teleport to them.
+
+    <dark_gray>Request expires in <white><seconds>s</white>.</dark_gray>
+  request-yes: "<green><bold>Accept</bold></green>"
+  request-no: "<red><bold>Deny</bold></red>"
+  request-yes-tooltip: "<gray>Accept the teleport request."
+  request-no-tooltip: "<gray>Deny the teleport request."
+  picker-title: "<gradient:#7C3AED:#22D3EE><bold>Pending Requests</bold></gradient>"
+  picker-body: "<gray>You have <white><count></white> pending teleport requests. Choose one below."
+  picker-empty: "<red>You have no pending teleport requests.</red>"
+  picker-accept: "<green>Accept <white><sender></white></green>"
+  picker-deny: "<red>Deny <white><sender></white></red>"
+  picker-accept-tooltip: "<gray>Teleport <white><sender></white> to you."
+  picker-deny-tooltip: "<gray>Deny <white><sender></white>'s request."
+
+admin:
+  help: |-
+    <gradient:#7C3AED:#22D3EE><bold>xRTeleport</bold></gradient> <dark_gray>v<white><version></white></dark_gray>
+    <gray>/tpa <player> <dark_gray>·</dark_gray> /tpahere <player> <dark_gray>·</dark_gray> /tpaccept [player]
+    <gray>/tpadeny [player] <dark_gray>·</dark_gray> /tptoggle <dark_gray>·</dark_gray> /tpoffline <dark_gray>·</dark_gray> /back
+    <gray>/tphere <player> <dark_gray>·</dark_gray> /tp <player> [target] <dark_gray>·</dark_gray> /tpacancel [player]
+    <gray>/xrtp reload|debug|force|clear
+  reloaded: "<green>Configuration and messages reloaded in <white><ms>ms</white>.</green>"
+  debug-header: "<gradient:#7C3AED:#22D3EE><bold>xRTeleport diagnostics</bold></gradient>"
+  debug-line: "<dark_gray>│</dark_gray> <gray><key></gray> <dark_gray>→</dark_gray> <white><value></white>"
+  clear-requests: "<green>Cleared <white><count></white> pending request(s) involving <white><target></white>.</green>"
+  clear-back: "<green>Cleared back history for <white><target></white>.</green>"
+  clear-all: "<green>Cleared requests and back history for <white><target></white>.</green>"
+  force-done: "<green>Force-teleported <white><player></white> to <white><target></white>.</green>"

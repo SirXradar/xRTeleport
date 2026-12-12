@@ -1,0 +1,154 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  xRTeleport  ·  configuration
+#  Author: SirXradar  ·  Paper 1.21.x
+#
+#  Every text value in this file that ends up in front of a player supports
+#  MiniMessage, including gradients, rainbow, hover/click, keybinds, custom
+#  fonts, sprites and player heads. See https://docs.advntr.dev/minimessage
+#
+#  Formatting notes:
+#   - Durations are in seconds unless the key says otherwise.
+#   - Costs use Vault's economy provider; 0 disables a charge.
+#   - Feature modules can be switched off under `modules`. A restart is
+#     required after changing them, because command trees are built on enable.
+# ═══════════════════════════════════════════════════════════════════════════
+
+general:
+  # Verbose logging for request, teleport and storage lifecycles.
+  debug: false
+
+requests:
+  # How long an online player has to answer a /tpa or /tpahere request.
+  expiry-seconds: 60
+  # How long a request sent to an offline player stays valid before expiring.
+  offline-expiry-seconds: 900
+  # Maximum number of requests a player may have waiting for an answer.
+  max-pending-outgoing: 5
+  # Maximum number of requests a player may receive at once.
+  max-pending-incoming: 10
+  # CHAT, DIALOG, BOTH or NONE. DIALOG requires the dialogs module.
+  notification: CHAT
+  # Whether /tpa and /tpahere may cross world boundaries.
+  cross-world: true
+
+teleport:
+  # Worlds in which teleports and requests are blocked. Names are matched
+  # case-insensitively.
+  blocked-worlds: []
+  warmup:
+    # Seconds before the teleport executes. 0 disables warmups entirely.
+    seconds: 5
+    # Cancels the warmup when a player leaves the starting block.
+    cancel-on-move: true
+    # Maximum allowed horizontal/vertical drift in blocks.
+    move-tolerance: 0.35
+    # Cancels the warmup when the player takes damage.
+    cancel-on-damage: true
+    bossbar:
+      enabled: true
+      color: PURPLE
+      overlay: PROGRESS
+
+  cooldowns:
+    # Per-action cooldowns, applied when the action is initiated.
+    request: 15
+    back: 30
+    tphere: 10
+    tp: 5
+
+  safety:
+    enabled: true
+    # Maximum ring radius searched for a safe landing spot.
+    radius: 6
+    # If no safe spot exists, abort the teleport (true) or land anyway (false).
+    allow-unsafe-fallback: false
+
+  economy:
+    # Requires Vault and an economy provider. The teleporting player pays.
+    costs:
+      tpa: 25.0
+      tpahere: 25.0
+      back: 10.0
+      tphere: 0.0
+      tp: 0.0
+      force: 0.0
+
+  back:
+    # Maximum number of locations kept per player (1-32).
+    max-history: 5
+    # Add the pre-teleport location when /back itself is used, so players can
+    # bounce between two points.
+    record-on-back: true
+    # Remove a location once consumed instead of keeping it in history.
+    consume-on-use: false
+    # Record the death location and offer /back after respawning.
+    record-deaths: true
+    # Notify a player when a death location is recorded.
+    death-message: true
+
+# Sound/particle/title feedback. `sound` accepts any vanilla sound key,
+# `particle` any Bukkit particle name. Remove a field to skip that feedback.
+effects:
+  teleport-success:
+    sound: "entity.enderman.teleport"
+    volume: 0.7
+    pitch: 1.15
+    particle: "PORTAL"
+    particle-count: 28
+    # Optional; both accept MiniMessage and the <target> placeholder.
+    # title: "<gradient:#A78BFA:#22D3EE><bold>Teleported</bold></gradient>"
+    # subtitle: "<gray><target></gray>"
+  teleport-failed:
+    sound: "entity.villager.no"
+    volume: 0.8
+    pitch: 1.0
+  request-sent:
+    sound: "block.note_block.pling"
+    volume: 0.6
+    pitch: 1.4
+  request-received:
+    sound: "block.note_block.bell"
+    volume: 0.6
+    pitch: 1.6
+  request-accepted:
+    sound: "entity.player.levelup"
+    volume: 0.7
+    pitch: 1.2
+  request-denied:
+    sound: "block.note_block.bass"
+    volume: 0.7
+    pitch: 0.9
+  warmup-tick:
+    sound: "block.note_block.hat"
+    volume: 0.5
+    pitch: 1.5
+  back:
+    sound: "entity.enderman.teleport"
+    volume: 0.7
+    pitch: 0.85
+    particle: "REVERSE_PORTAL"
+    particle-count: 24
+
+dialogs:
+  # Show a confirmation dialog when a request arrives. Requires the dialogs
+  # module and requests.notification set to DIALOG or BOTH.
+  incoming-request: true
+  # Show a multi-action picker when /tpaccept has several candidates.
+  request-picker: true
+
+storage:
+  # Autosave interval for cached player data.
+  save-interval-seconds: 300
+  # Seconds offline before a player's cached data is dropped. Files persist.
+  evict-after-seconds: 300
+
+modules:
+  requests: true
+  back: true
+  warmup: true
+  cooldown: true
+  economy: true
+  effects: true
+  dialogs: true
+  placeholders: true
+  safety: true
