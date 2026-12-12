@@ -4,6 +4,14 @@ All notable changes to xRTeleport are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/): a big update adds `0.1.0`, a small fix adds `0.0.1`.
 
+## [1.2.1] - 2026-12-12
+
+### Changed
+
+- The shadow jar merges bStats only, with an explicit dependency filter.
+- bStats plugin id `36017` now ships in the default config, so metrics start on the
+  first server start.
+
 ## [1.2.0] - 2026-12-12
 
 ### Added

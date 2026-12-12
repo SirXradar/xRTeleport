@@ -22,6 +22,9 @@ import java.util.Set;
  */
 public final class Settings {
 
+    /** bStats plugin id of xRTeleport: https://bstats.org/plugin/bukkit/xRTeleport */
+    public static final int DEFAULT_BSTATS_ID = 36017;
+
     private final xRTeleprt plugin;
 
     private volatile General general = new General(false);
@@ -33,7 +36,7 @@ public final class Settings {
     private volatile Back back = new Back(5, true, false, true, true);
     private volatile Storage storage = new Storage(300, 300);
     private volatile Dialogs dialogs = new Dialogs(true, true);
-    private volatile Metrics metrics = new Metrics(true, 0);
+    private volatile Metrics metrics = new Metrics(true, DEFAULT_BSTATS_ID);
     private volatile Set<String> blockedWorlds = Collections.emptySet();
 
     public Settings(final @NotNull xRTeleprt plugin) {
@@ -115,7 +118,7 @@ public final class Settings {
 
         this.metrics = new Metrics(
                 config.getBoolean("integrations.bstats.enabled", true),
-                Math.max(0, config.getInt("integrations.bstats.plugin-id", 0))
+                Math.max(0,                 config.getInt("integrations.bstats.plugin-id", DEFAULT_BSTATS_ID))
         );
     }
 

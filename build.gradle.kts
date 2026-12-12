@@ -48,6 +48,14 @@ tasks {
 
     shadowJar {
         archiveFileName = "xRTeleport-${project.version}.jar"
+        configurations = project.configurations.runtimeClasspath.map { setOf(it) }
+
+        dependencies {
+            // Merge bStats only; the Paper, Vault and PlaceholderAPI APIs stay compileOnly.
+            exclude { it.moduleGroup != "org.bstats" }
+        }
+
+        // Relocate bStats so it cannot clash with another plugin that bundles it.
         relocate("org.bstats", "com.sirxradar.xrteleport.lib.bstats")
     }
 

@@ -301,8 +301,14 @@ software, Java version and countries. There is nothing to code for these.
 
 ### Turn it on
 
+The released jar already carries this plugin's id (`36017`, from
+[bstats.org](https://bstats.org)), so it reports as soon as a server starts. Nothing
+else is needed.
+
+For a fork or a new plugin id:
+
 1. Sign in at [bstats.org](https://bstats.org) with GitHub.
-2. Choose **Add Plugin**, enter `xRTeleport` and your GitHub repository, and save.
+2. Choose **Add Plugin**, enter the name and the GitHub repository, and save.
 3. Copy the numeric **plugin id** from the page URL or the plugin settings.
 4. Put it in `config.yml`:
 
@@ -310,14 +316,13 @@ software, Java version and countries. There is nothing to code for these.
 integrations:
   bstats:
     enabled: true
-    plugin-id: 12345   # your number, not this example
+    plugin-id: 36017   # replace with your own id
 ```
 
-5. Restart the server. The log prints `bStats enabled with plugin id 12345.`
+5. Restart the server. The log prints `bStats enabled with plugin id 36017.`
 6. Open the plugin page after an hour. The charts fill in as servers send data.
 
-While `plugin-id` is `0`, the plugin logs a hint and sends nothing. That placeholder
-keeps forks from reporting into the original page.
+`plugin-id: 0` turns sending off and keeps a fork from reporting into the original page.
 
 Server owners can switch off all bStats plugins at once in `plugins/bStats/config.yml`,
 or only this one with `integrations.bstats.enabled: false`. A plugin-id change needs a

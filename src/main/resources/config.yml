@@ -150,8 +150,8 @@ integrations:
     enabled: true
     # Numeric plugin id from https://bstats.org. Register the plugin there once,
     # paste the id here, and the public charts start after the first data point.
-    # Keep it at 0 to disable sending until the id is known.
-    plugin-id: 0
+    # 36017 is this plugin's id. Set 0 to send nothing.
+    plugin-id: 36017
 
 modules:
   requests: true
