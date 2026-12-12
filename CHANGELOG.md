@@ -4,6 +4,16 @@ All notable changes to xRTeleport are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/): a big update adds `0.1.0`, a small fix adds `0.0.1`.
 
+## [1.1.0] - 2026-12-12
+
+### Added
+
+- Multi-line usage cards for `/tpa`, `/tpahere`, `/tphere`, `/tp`, `/xrtp force` and
+  `/xrtp clear` when they are sent without arguments, replacing the vanilla
+  "Unknown or incomplete command" error.
+- Clickable examples in the usage cards that fill the command in chat.
+- A FAQ section and server-owner notes in the README.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

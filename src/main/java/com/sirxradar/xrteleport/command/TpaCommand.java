@@ -6,6 +6,7 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.sirxradar.xrteleport.PluginServices;
 import com.sirxradar.xrteleport.service.TeleportRequest;
 import com.sirxradar.xrteleport.util.Permissions;
+import com.sirxradar.xrteleport.util.Text;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.entity.Player;
@@ -30,8 +31,13 @@ public final class TpaCommand implements XrCommand {
         final String permission = this.type == TeleportRequest.RequestType.TPA_HERE
                 ? Permissions.TPA_HERE
                 : Permissions.TPA;
+        final String usage = this.type == TeleportRequest.RequestType.TPA_HERE
+                ? "usage.tpahere"
+                : "usage.tpa";
         return Commands.literal(this.literal)
                 .requires(source -> source.getSender().hasPermission(permission))
+                .executes(context -> CommandSupport.usage(context, this.services, usage,
+                        Text.p("seconds", this.services.settings().requests().expirySeconds())))
                 .then(Commands.argument("player", StringArgumentType.word())
                         .suggests(CommandSupport.ONLINE_PLAYERS)
                         .executes(context -> {

@@ -98,6 +98,45 @@ dialog:
   picker-accept-tooltip: "<gray>Teleport <white><sender></white> to you."
   picker-deny-tooltip: "<gray>Deny <white><sender></white>'s request."
 
+usage:
+  # Shown instead of the vanilla "incomplete command" error when a command is
+  # sent without its arguments. Each block is a normal MiniMessage string, so
+  # edit the lines, colours and click actions freely.
+  tpa: |-
+    <dark_gray>┏━</dark_gray> <gradient:#7C3AED:#22D3EE><bold>Teleport Request</bold></gradient>
+    <dark_gray>┃</dark_gray> <white>/tpa <player></white> <dark_gray>·</dark_gray> <gray>ask someone to let you teleport to them</gray>
+    <dark_gray>┃</dark_gray> <gray>Example</gray> <dark_gray>»</dark_gray> <click:suggest_command:'/tpa '><white>/tpa Steve</white></click>
+    <dark_gray>┃</dark_gray> <gray>The request expires in <white><seconds>s</white>.</gray> <click:run_command:'/tpacancel'><gray>Withdraw it with <white>/tpacancel</white>.</gray></click>
+    <dark_gray>┗━</dark_gray> <click:run_command:'/tpahere'><white>/tpahere</white></click> <dark_gray>·</dark_gray> <click:run_command:'/tpaccept'><white>/tpaccept</white></click> <dark_gray>·</dark_gray> <click:run_command:'/tptoggle'><white>/tptoggle</white></click>
+  tpahere: |-
+    <dark_gray>┏━</dark_gray> <gradient:#7C3AED:#22D3EE><bold>Ask a Player Over</bold></gradient>
+    <dark_gray>┃</dark_gray> <white>/tpahere <player></white> <dark_gray>·</dark_gray> <gray>ask someone to teleport to you</gray>
+    <dark_gray>┃</dark_gray> <gray>Example</gray> <dark_gray>»</dark_gray> <click:suggest_command:'/tpahere '><white>/tpahere Steve</white></click>
+    <dark_gray>┃</dark_gray> <gray>The request expires in <white><seconds>s</white>.</gray> <click:run_command:'/tpacancel'><gray>Withdraw it with <white>/tpacancel</white>.</gray></click>
+    <dark_gray>┗━</dark_gray> <click:run_command:'/tpa'><white>/tpa</white></click> <dark_gray>·</dark_gray> <click:run_command:'/tpaccept'><white>/tpaccept</white></click> <dark_gray>·</dark_gray> <click:run_command:'/tpoffline'><white>/tpoffline</white></click>
+  tphere: |-
+    <dark_gray>┏━</dark_gray> <gradient:#7C3AED:#22D3EE><bold>Bring a Player</bold></gradient>
+    <dark_gray>┃</dark_gray> <white>/tphere <player></white> <dark_gray>·</dark_gray> <gray>teleport a player to your location</gray>
+    <dark_gray>┃</dark_gray> <gray>Example</gray> <dark_gray>»</dark_gray> <click:suggest_command:'/tphere '><white>/tphere Steve</white></click>
+    <dark_gray>┃</dark_gray> <gray>The player travels through the normal safety and warmup checks.</gray>
+    <dark_gray>┗━</dark_gray> <click:run_command:'/tp'><white>/tp</white></click> <dark_gray>·</dark_gray> <click:run_command:'/tpa'><white>/tpa</white></click> <dark_gray>·</dark_gray> <click:run_command:'/back'><white>/back</white></click>
+  tp: |-
+    <dark_gray>┏━</dark_gray> <gradient:#7C3AED:#22D3EE><bold>Direct Teleport</bold></gradient>
+    <dark_gray>┃</dark_gray> <white>/tp <player></white> <dark_gray>·</dark_gray> <gray>teleport yourself to a player</gray>
+    <dark_gray>┃</dark_gray> <white>/tp <player> <target></white> <dark_gray>·</dark_gray> <gray>teleport one player to another</gray>
+    <dark_gray>┃</dark_gray> <gray>Examples</gray> <dark_gray>»</dark_gray> <click:suggest_command:'/tp '><white>/tp Steve</white></click> <dark_gray>·</dark_gray> <click:suggest_command:'/tp '><white>/tp Steve Alex</white></click>
+    <dark_gray>┗━</dark_gray> <gray>Coordinates use</gray> <click:suggest_command:'/minecraft:tp '><white>/minecraft:tp</white></click> <dark_gray>·</dark_gray> <click:run_command:'/tphere'><white>/tphere</white></click>
+  force: |-
+    <dark_gray>┏━</dark_gray> <gradient:#7C3AED:#22D3EE><bold>Admin Force Teleport</bold></gradient>
+    <dark_gray>┃</dark_gray> <white>/xrtp force <player> <target></white> <dark_gray>·</dark_gray> <gray>move a player to another player</gray>
+    <dark_gray>┃</dark_gray> <gray>Example</gray> <dark_gray>»</dark_gray> <click:suggest_command:'/xrtp force '><white>/xrtp force Steve Alex</white></click>
+    <dark_gray>┗━</dark_gray> <gray>The move skips cooldowns and warmups, and still uses a safe landing.</gray>
+  clear: |-
+    <dark_gray>┏━</dark_gray> <gradient:#7C3AED:#22D3EE><bold>Admin Clear</bold></gradient>
+    <dark_gray>┃</dark_gray> <white>/xrtp clear <player> [requests|back|all]</white> <dark_gray>·</dark_gray> <gray>clear saved state</gray>
+    <dark_gray>┃</dark_gray> <gray>Example</gray> <dark_gray>»</dark_gray> <click:suggest_command:'/xrtp clear '><white>/xrtp clear Steve back</white></click>
+    <dark_gray>┗━</dark_gray> <gray>Without a scope, both requests and back history are cleared.</gray>
+
 admin:
   help: |-
     <gradient:#7C3AED:#22D3EE><bold>xRTeleport</bold></gradient> <dark_gray>v<white><version></white></dark_gray>

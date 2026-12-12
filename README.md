@@ -1,6 +1,10 @@
-# xRTeleport
+# xRTeleport — Minecraft Teleport Plugin for Paper 1.21.x (TPA, /back, /tphere)
 
-A modular teleportation suite for Paper 1.21.x, built around modern Paper APIs: Brigadier, Adventure, native dialogs, the entity scheduler, and asynchronous chunk loading.
+**xRTeleport is a free, open-source teleport plugin for Minecraft Java servers.**
+It adds `/tpa`, `/tpahere`, `/tpaccept`, `/tpadeny`, `/tphere`, `/tp` and `/back` to a
+**Paper 1.21.x** server, with safe landings, warmups, cooldowns, Vault costs, native
+dialogs and MiniMessage messages. It is a drop-in replacement for a TPA plugin and
+works on survival, SMP, skyblock and hub servers.
 
 [![Build](https://github.com/SirXradar/xRTeleport/actions/workflows/build.yml/badge.svg)](https://github.com/SirXradar/xRTeleport/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/SirXradar/xRTeleport?style=flat-square&label=release)](https://github.com/SirXradar/xRTeleport/releases/latest)
@@ -9,6 +13,16 @@ A modular teleportation suite for Paper 1.21.x, built around modern Paper APIs: 
 ![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)
 
 **[Download the latest release](https://github.com/SirXradar/xRTeleport/releases/latest)** · **[Report an issue](https://github.com/SirXradar/xRTeleport/issues)**
+
+| | |
+| --- | --- |
+| Minecraft | Java Edition 1.21.x (tested on 1.21.11) |
+| Server software | Paper, and forks that keep the Paper API |
+| Java | 25 |
+| Commands | 15, plus two aliases |
+| Modules | 9, each switchable |
+| Optional plugins | Vault, PlaceholderAPI |
+| License | MIT |
 
 ---
 
@@ -214,6 +228,56 @@ Tested on Paper **1.21.11** (build 132) with Java 25, including a two-client hea
 - no phantom economy charges when Vault is absent
 
 There is no automated test suite in the repository; the above was exercised against a real server.
+
+---
+
+## For Minecraft server owners
+
+- **Install in under a minute.** Put the jar in `plugins/` and start the server. The default config works on its own.
+- **Players can use it at once.** Every player command is allowed by default, so no permission setup is needed; op-only commands stay locked.
+- **No build step and no extra libraries.** The jar is ready to upload to a panel or a hosting provider.
+- **One jar per network node.** Install it on each Paper server. Player data is per server and stored in `plugins/xRTeleport/playerdata/`.
+- **Safe defaults.** Lava, void, suffocation and blocked worlds are handled before a player moves.
+- **Easy to rebrand.** Every message, colour, sound and particle lives in `messages.yml` and `config.yml`.
+
+### Works well with
+
+LuckPerms (permissions), Vault and any economy provider, PlaceholderAPI, TAB and
+scoreboard plugins, and any world or region plugin. If another plugin already owns
+`/tp`, decide which one should keep it and disable the other.
+
+---
+
+## FAQ
+
+**Is xRTeleport free?**
+Yes. It is open source under the MIT license and free for private and commercial servers.
+
+**Does it work on Spigot or only on Paper?**
+It targets Paper 1.21.x. Paper forks that keep the Paper API work too. Spigot does not
+have the dialog, Brigadier or scheduler APIs this plugin uses.
+
+**How do I add TPA to my Minecraft server?**
+Download `xRTeleport-<version>.jar`, drop it into the server `plugins/` folder, and
+restart. Players can then use `/tpa <player>` and `/tpaccept`.
+
+**Do players need permissions?**
+No. Player commands are allowed by default. Use LuckPerms only when you want to limit
+specific commands or grant admin tools.
+
+**Why does `/tp` not accept coordinates?**
+The plugin takes the name to give short, readable arguments. Use `/minecraft:tp` for
+coordinate teleports from the console or command blocks.
+
+**Can players receive requests while offline?**
+Yes, with `/tpoffline` enabled. The request is stored and delivered on the next login.
+
+**Does it support a teleport cost?**
+Yes, through Vault. Without Vault the cost is skipped and nothing is charged.
+
+**Can I change every message?**
+Yes. Messages are MiniMessage, so gradients, hover text, click actions, fonts, sprites
+and player heads all work.
 
 ---
 

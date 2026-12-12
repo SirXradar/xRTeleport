@@ -26,6 +26,7 @@ public final class TpHereCommand implements XrCommand {
     public @NotNull LiteralCommandNode<CommandSourceStack> node() {
         return Commands.literal("tphere")
                 .requires(source -> source.getSender().hasPermission(Permissions.TP_HERE))
+                .executes(context -> CommandSupport.usage(context, this.services, "usage.tphere"))
                 .then(Commands.argument("player", StringArgumentType.word())
                         .suggests(CommandSupport.ONLINE_PLAYERS)
                         .executes(context -> {
