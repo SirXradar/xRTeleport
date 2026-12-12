@@ -79,7 +79,7 @@ All permissions, including defaults and the `xrteleport.*` parent, are declared 
 
 ## Installation
 
-1. Drop `xRTeleport-1.0.0.jar` into `plugins/`.
+1. Drop `xRTeleport-<version>.jar` into `plugins/`.
 2. Start Paper 1.21.x with Java 25.
 3. Edit `plugins/xRTeleport/config.yml` and `messages.yml`.
 4. Run `/xrtp reload` for message/effect changes, or restart after changing modules.
@@ -92,7 +92,7 @@ Optional: install **Vault** with an economy provider for costs and **Placeholder
 ./gradlew build
 ```
 
-The jar is written to `build/libs/xRTeleport-1.0.0.jar`. No external libraries are bundled, so there is nothing to relocate.
+The jar is written to `build/libs/xRTeleport-<version>.jar`. No external libraries are bundled, so there is nothing to relocate.
 
 ---
 
@@ -213,6 +213,40 @@ Tested on Paper **1.21.11** (build 132) with Java 25, including a two-client hea
 - no phantom economy charges when Vault is absent
 
 There is no automated test suite in the repository; the above was exercised against a real server.
+
+---
+
+## Versioning and releases
+
+The version lives in two places and both must change together:
+
+- `version = "1.0.0"` in `build.gradle.kts`
+- the entry at the top of `CHANGELOG.md`
+
+Rules:
+
+| Change | Example | New version |
+| --- | --- | --- |
+| Big update: new feature, new command, behaviour change | `1.0.0` | `1.1.0` |
+| Small update: bug fix, message or config tweak | `1.0.0` | `1.0.1` |
+| Breaking change or full rewrite | `1.4.2` | `2.0.0` |
+
+Every release gets a git tag `v<version>` and a GitHub release with the built jar and its SHA-256 file.
+
+### Make a release
+
+Use the helper script, which bumps the version, builds, commits, tags, pushes and publishes the release in one step:
+
+```bash
+./scripts/release.sh minor   # big update: 1.0.0 -> 1.1.0
+./scripts/release.sh patch   # small update: 1.0.0 -> 1.0.1
+```
+
+Delete a release and its tag when it is wrong:
+
+```bash
+gh release delete v1.0.1 --yes --cleanup-tag
+```
 
 ---
 

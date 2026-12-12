@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to xRTeleport are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/): a big update adds `0.1.0`, a small fix adds `0.0.1`.
+
+## [1.0.0] - 2026-12-12
+
+### Added
+
+- Request system: `/tpa`, `/tpahere`, `/tpaccept`, `/tpadeny`, `/tpacancel`, `/tptoggle`, `/tpoffline`.
+- Teleport commands: `/tphere`, `/tp`, `/tp <player> <target>`, `/back`.
+- Admin commands: `/xrtp reload`, `/xrtp debug`, `/xrtp force`, `/xrteleport clear`.
+- Native Paper dialogs for incoming requests and a request picker.
+- Safe landing search after asynchronous chunk loading.
+- Warmup with bossbar and actionbar, cancelled on move, damage or external teleport.
+- Cooldowns, Vault costs and bypass permissions.
+- Death and teleport history for `/back`, stored per player.
+- Offline request delivery on the next login.
+- MiniMessage messages everywhere, with sprites, player heads, clickable accept and deny.
+- PlaceholderAPI expansion and a `<papi:...>` MiniMessage tag.
+- Nine independent modules that can be switched off in `config.yml`.
