@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.sirxradar"
-version = "1.2.1"
+version = "1.3.0"
 description = "A modern, modular teleportation suite for Paper 1.21.x."
 
 java {
