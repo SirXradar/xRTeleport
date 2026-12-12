@@ -3,9 +3,9 @@ package com.sirxradar.xrteleport.service;
 import com.sirxradar.xrteleport.config.Messages;
 import com.sirxradar.xrteleport.config.Settings;
 import com.sirxradar.xrteleport.util.Permissions;
+import com.sirxradar.xrteleport.util.Schedulers;
 import com.sirxradar.xrteleport.util.Text;
 import com.sirxradar.xrteleport.xRTeleprt;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -20,6 +20,9 @@ import java.util.logging.Level;
  * <p>The returned future completes exactly once with the outcome, which lets
  * commands report to third parties (for example the admin behind /tphere)
  * without duplicating the pipeline.</p>
+ *
+ * <p>Every step after the first runs on the region that owns the travelling
+ * player, so the same code is correct on Paper and on Folia.</p>
  */
 public final class TeleportCoordinator {
 
@@ -58,16 +61,26 @@ public final class TeleportCoordinator {
             final @NotNull TeleportContext context
     ) {
         final CompletableFuture<Boolean> outcome = new CompletableFuture<>();
+        Schedulers.runFor(this.plugin, player, () -> start(player, destination, context, outcome));
+        return outcome;
+    }
+
+    private void start(
+            final @NotNull Player player,
+            final @NotNull Location destination,
+            final @NotNull TeleportContext context,
+            final @NotNull CompletableFuture<Boolean> outcome
+    ) {
         if (!player.isOnline() || destination.getWorld() == null) {
             outcome.complete(false);
-            return outcome;
+            return;
         }
 
         final String destinationWorld = destination.getWorld().getName();
         if (isBlocked(destinationWorld) || (context.kind() != TeleportKind.BACK && isBlocked(player.getWorld().getName()))) {
             this.messages.send(player, "error.world-blocked", Text.p("world", destinationWorld));
             outcome.complete(false);
-            return outcome;
+            return;
         }
 
         if (context.cooldownKey() != null) {
@@ -76,7 +89,7 @@ public final class TeleportCoordinator {
                 this.messages.send(player, "teleport.cooldown",
                         Text.p("seconds", (long) Math.ceil(remaining / 1000.0D)));
                 outcome.complete(false);
-                return outcome;
+                return;
             }
         }
 
@@ -86,14 +99,14 @@ public final class TeleportCoordinator {
             this.messages.send(player, "teleport.economy-insufficient",
                     Text.p("amount", this.economy.format(advertisedCost)));
             outcome.complete(false);
-            return outcome;
+            return;
         }
 
         final CompletableFuture<Location> prepared = player.hasPermission(Permissions.BYPASS_SAFETY)
                 ? CompletableFuture.completedFuture(destination)
                 : this.safety.prepare(destination);
 
-        prepared.whenComplete((safeDestination, error) -> runMain(() -> {
+        prepared.whenComplete((safeDestination, error) -> Schedulers.runFor(this.plugin, player, () -> {
             if (error != null) {
                 this.plugin.getLogger().log(Level.WARNING, "Safe location search failed", error);
                 this.messages.send(player, "teleport.failed");
@@ -107,14 +120,21 @@ public final class TeleportCoordinator {
             }
 
             final double cost = charge ? advertisedCost : 0.0D;
-            final Runnable action = () -> complete(player, safeDestination, context, cost, outcome);
-            this.warmups.begin(player, action);
+            this.warmups.begin(player, () -> complete(player, safeDestination, context, cost, outcome));
         }));
-
-        return outcome;
     }
 
     private void complete(
+            final @NotNull Player player,
+            final @NotNull Location destination,
+            final @NotNull TeleportContext context,
+            final double cost,
+            final @NotNull CompletableFuture<Boolean> outcome
+    ) {
+        Schedulers.runFor(this.plugin, player, () -> completeNow(player, destination, context, cost, outcome));
+    }
+
+    private void completeNow(
             final @NotNull Player player,
             final @NotNull Location destination,
             final @NotNull TeleportContext context,
@@ -133,7 +153,7 @@ public final class TeleportCoordinator {
         }
 
         this.teleports.execute(player, destination, context).whenComplete((success, error) ->
-                runMain(() -> {
+                Schedulers.runFor(this.plugin, player, () -> {
                     if (error != null || !Boolean.TRUE.equals(success)) {
                         if (cost > 0.0D) {
                             this.economy.deposit(player, cost);
@@ -158,9 +178,5 @@ public final class TeleportCoordinator {
 
     private boolean isBlocked(final @NotNull String worldName) {
         return this.settings.requests().isBlockedWorld(worldName);
-    }
-
-    private void runMain(final @NotNull Runnable runnable) {
-        Bukkit.getGlobalRegionScheduler().execute(this.plugin, runnable);
     }
 }

@@ -8,6 +8,7 @@ import com.sirxradar.xrteleport.PluginServices;
 import com.sirxradar.xrteleport.service.TeleportContext;
 import com.sirxradar.xrteleport.service.TeleportKind;
 import com.sirxradar.xrteleport.util.Permissions;
+import com.sirxradar.xrteleport.util.Schedulers;
 import com.sirxradar.xrteleport.util.Text;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -53,8 +54,9 @@ public final class TpCommand implements XrCommand {
             this.services.messages().send(sender, "error.self");
             return 0;
         }
-        this.services.coordinator().request(sender, destination.getLocation().clone(),
-                TeleportContext.of(TeleportKind.TP, destination.getName()));
+        Schedulers.runFor(this.services.plugin(), destination, () -> this.services.coordinator().request(
+                sender, destination.getLocation().clone(),
+                TeleportContext.of(TeleportKind.TP, destination.getName())));
         return Command.SINGLE_SUCCESS;
     }
 
@@ -82,14 +84,15 @@ public final class TpCommand implements XrCommand {
             return 0;
         }
 
-        this.services.coordinator().request(actor, destination.getLocation().clone(),
+        Schedulers.runFor(this.services.plugin(), destination, () -> this.services.coordinator().request(actor,
+                        destination.getLocation().clone(),
                         TeleportContext.withoutCooldown(TeleportKind.TP, destination.getName()))
                 .thenAccept(success -> {
                     if (Boolean.TRUE.equals(success) && !sender.equals(actor)) {
                         this.services.messages().send(sender, "teleport.moved-other",
                                 Text.p("target", actor.getName()));
                     }
-                });
+                }));
         return Command.SINGLE_SUCCESS;
     }
 

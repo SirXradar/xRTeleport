@@ -7,6 +7,7 @@ import com.sirxradar.xrteleport.PluginServices;
 import com.sirxradar.xrteleport.service.TeleportContext;
 import com.sirxradar.xrteleport.service.TeleportKind;
 import com.sirxradar.xrteleport.util.Permissions;
+import com.sirxradar.xrteleport.util.Schedulers;
 import com.sirxradar.xrteleport.util.Text;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -52,16 +53,22 @@ public final class TpHereCommand implements XrCommand {
                                 return 0;
                             }
 
-                            this.services.coordinator().request(target, sender.getLocation().clone(),
-                                            TeleportContext.withoutCooldown(TeleportKind.TP_HERE, sender.getName()))
-                                    .thenAccept(success -> {
-                                        if (!Boolean.TRUE.equals(success)) {
-                                            return;
-                                        }
-                                        this.services.cooldowns().apply(sender, "tphere");
-                                        this.services.messages().send(sender, "teleport.moved-other",
-                                                Text.p("target", target.getName()));
-                                    });
+                            // Read the sender's position on the sender's region, then
+                            // hand the request to the target's region.
+                            Schedulers.runFor(this.services.plugin(), sender, () -> {
+                                final org.bukkit.Location destination = sender.getLocation().clone();
+                                Schedulers.runFor(this.services.plugin(), target, () ->
+                                        this.services.coordinator().request(target, destination,
+                                                        TeleportContext.withoutCooldown(TeleportKind.TP_HERE, sender.getName()))
+                                                .thenAccept(success -> {
+                                                    if (!Boolean.TRUE.equals(success)) {
+                                                        return;
+                                                    }
+                                                    this.services.cooldowns().apply(sender, "tphere");
+                                                    this.services.messages().send(sender, "teleport.moved-other",
+                                                            Text.p("target", target.getName()));
+                                                }));
+                            });
                             return Command.SINGLE_SUCCESS;
                         }))
                 .build();

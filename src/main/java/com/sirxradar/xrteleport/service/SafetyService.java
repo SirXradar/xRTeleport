@@ -3,6 +3,7 @@ package com.sirxradar.xrteleport.service;
 import com.sirxradar.xrteleport.config.ModuleId;
 import com.sirxradar.xrteleport.config.Settings;
 import com.sirxradar.xrteleport.module.XrModule;
+import com.sirxradar.xrteleport.util.Schedulers;
 import com.sirxradar.xrteleport.xRTeleprt;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
@@ -103,8 +104,28 @@ public final class SafetyService implements XrModule {
             }
         }
 
-        return CompletableFuture.allOf(loads.toArray(CompletableFuture[]::new))
-                .thenApply(ignored -> search(world, requested));
+        final CompletableFuture<Location> result = new CompletableFuture<>();
+        CompletableFuture.allOf(loads.toArray(CompletableFuture[]::new))
+                .whenComplete((ignored, error) -> {
+                    if (error != null) {
+                        result.completeExceptionally(error);
+                        return;
+                    }
+                    // Block reads must happen on the region that owns the location,
+                    // which is what Folia calls the owning region thread.
+                    try {
+                        Schedulers.runAt(this.plugin, requested, () -> {
+                            try {
+                                result.complete(search(world, requested));
+                            } catch (final RuntimeException exception) {
+                                result.completeExceptionally(exception);
+                            }
+                        });
+                    } catch (final RuntimeException exception) {
+                        result.completeExceptionally(exception);
+                    }
+                });
+        return result;
     }
 
     private @Nullable Location search(final @NotNull World world, final @NotNull Location requested) {

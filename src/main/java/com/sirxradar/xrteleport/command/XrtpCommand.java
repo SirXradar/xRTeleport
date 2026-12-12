@@ -8,6 +8,7 @@ import com.sirxradar.xrteleport.PluginServices;
 import com.sirxradar.xrteleport.service.TeleportContext;
 import com.sirxradar.xrteleport.service.TeleportKind;
 import com.sirxradar.xrteleport.util.Permissions;
+import com.sirxradar.xrteleport.util.Schedulers;
 import com.sirxradar.xrteleport.util.Text;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
@@ -86,6 +87,7 @@ public final class XrtpCommand implements XrCommand {
         final Map<String, String> values = new LinkedHashMap<>();
         values.put("version", this.services.plugin().getPluginMeta().getVersion());
         values.put("server", Bukkit.getVersion());
+        values.put("platform", Schedulers.folia() ? "Folia (regionised threading)" : "Paper");
         values.put("java", System.getProperty("java.version", "unknown"));
         values.put("modules", String.join(", ", this.services.modules().activeNames()));
         values.put("requests", this.services.requests().pendingCount() + " pending / "
@@ -127,7 +129,8 @@ public final class XrtpCommand implements XrCommand {
             return 0;
         }
 
-        this.services.coordinator().request(actor, destination.getLocation().clone(),
+        Schedulers.runFor(this.services.plugin(), destination, () -> this.services.coordinator().request(actor,
+                        destination.getLocation().clone(),
                         TeleportContext.withoutCooldown(TeleportKind.FORCE, destination.getName()))
                 .thenAccept(success -> {
                     if (!Boolean.TRUE.equals(success)) {
@@ -138,7 +141,7 @@ public final class XrtpCommand implements XrCommand {
                         this.services.messages().send(sender, "admin.force-done",
                                 Text.p("player", actor.getName()), Text.p("target", destination.getName()));
                     }
-                });
+                }));
         return Command.SINGLE_SUCCESS;
     }
 

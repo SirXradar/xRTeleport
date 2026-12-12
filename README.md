@@ -17,7 +17,7 @@ works on survival, SMP, skyblock and hub servers.
 | | |
 | --- | --- |
 | Minecraft | Java Edition 1.21.x (tested on 1.21.11) |
-| Server software | Paper, and forks that keep the Paper API |
+| Server software | Paper, Folia, and forks that keep the Paper API |
 | Java | 25 |
 | Commands | 15, plus two aliases |
 | Modules | 9, each switchable |
@@ -218,7 +218,8 @@ Design notes:
 
 ## Verified behaviour
 
-Tested on Paper **1.21.11** (build 132) with Java 25, including a two-client headless integration run covering:
+Tested on Paper **1.21.11** (build 132) and Folia **1.21.11** (build 14) with Java 25,
+using two headless clients on each server:
 
 - `/tpa` → accept → warmup → teleport
 - `/tpahere` → accept → teleport
@@ -227,8 +228,42 @@ Tested on Paper **1.21.11** (build 132) with Java 25, including a two-client hea
 - offline request delivery after reconnect and acceptance
 - native dialog notification delivery
 - no phantom economy charges when Vault is absent
+- **Folia cross-region teleport:** the two players stood 666 blocks apart, in two
+  different regions, and `/tpa` moved the travelling player to the other region
 
-There is no automated test suite in the repository; the above was exercised against a real server.
+There is no automated test suite in the repository; the above was exercised against
+real servers.
+
+---
+
+## Folia support
+
+Folia runs the world on independent region threads instead of one main thread.
+xRTeleport is marked `folia-supported: true` and never touches state from the
+wrong thread:
+
+- **Entity work follows the player.** Warmups, cooldowns, costs, messages and the
+  teleport call run on the region that owns the travelling player.
+- **Block work follows the location.** The safe-landing scan runs on the region
+  that owns the destination, after its chunks load asynchronously.
+- **Cross-region teleports use `teleportAsync`.** Moving a player between two
+  regions is a normal platform call, not a thread hop plus a raw teleport.
+- **Background jobs use the async scheduler.** Player data files and autosave never
+  block a region thread.
+- **The expiry loop runs on the global region scheduler.** Request timeouts need no
+  world state.
+
+`/xrtp debug` shows `platform → Folia (regionised threading)` when the plugin runs
+on Folia, and `Paper` otherwise.
+
+Limits on Folia:
+
+- Vault and PlaceholderAPI must themselves support Folia. If they do not, the
+  matching module logs that it is inactive and the rest keeps working.
+- Commands that read another player are executed on that player's region, so a
+  very busy region can add up to a tick before its player moves.
+- Folia refuses to load plugins that are not marked for it, which is why the jar
+  ships with the flag already set.
 
 ---
 
@@ -237,7 +272,7 @@ There is no automated test suite in the repository; the above was exercised agai
 - **Install in under a minute.** Put the jar in `plugins/` and start the server. The default config works on its own.
 - **Players can use it at once.** Every player command is allowed by default, so no permission setup is needed; op-only commands stay locked.
 - **No build step and no extra libraries.** The jar is ready to upload to a panel or a hosting provider.
-- **One jar per network node.** Install it on each Paper server. Player data is per server and stored in `plugins/xRTeleport/playerdata/`.
+- **One jar per network node.** Install it on each Paper or Folia server. Player data is per server and stored in `plugins/xRTeleport/playerdata/`.
 - **Safe defaults.** Lava, void, suffocation and blocked worlds are handled before a player moves.
 - **Easy to rebrand.** Every message, colour, sound and particle lives in `messages.yml` and `config.yml`.
 
@@ -253,6 +288,11 @@ scoreboard plugins, and any world or region plugin. If another plugin already ow
 
 **Is xRTeleport free?**
 Yes. It is open source under the MIT license and free for private and commercial servers.
+
+**Does it work on Folia?**
+Yes. The jar is marked `folia-supported: true` and every player, block and async task
+runs on the scheduler Folia requires. Cross-region teleports were tested on a real
+Folia 1.21.11 server.
 
 **Does it work on Spigot or only on Paper?**
 It targets Paper 1.21.x. Paper forks that keep the Paper API work too. Spigot does not

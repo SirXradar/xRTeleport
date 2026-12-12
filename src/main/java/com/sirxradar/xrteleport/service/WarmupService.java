@@ -5,10 +5,12 @@ import com.sirxradar.xrteleport.config.ModuleId;
 import com.sirxradar.xrteleport.config.Settings;
 import com.sirxradar.xrteleport.module.XrModule;
 import com.sirxradar.xrteleport.util.Permissions;
+import com.sirxradar.xrteleport.util.Schedulers;
 import com.sirxradar.xrteleport.util.Text;
 import com.sirxradar.xrteleport.xRTeleprt;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import net.kyori.adventure.bossbar.BossBar;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
@@ -75,6 +77,10 @@ public final class WarmupService implements XrModule {
      * action runs on the player's entity thread once the countdown completes.
      */
     public void begin(final @NotNull Player player, final @NotNull Runnable action) {
+        if (!Bukkit.isOwnedByCurrentRegion(player)) {
+            Schedulers.runFor(this.plugin, player, () -> begin(player, action));
+            return;
+        }
         final int seconds = this.settings.warmup().seconds();
         if (!this.active || seconds <= 0 || player.hasPermission(Permissions.BYPASS_WARMUP)) {
             action.run();

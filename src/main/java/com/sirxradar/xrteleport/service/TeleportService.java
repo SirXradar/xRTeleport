@@ -1,6 +1,7 @@
 package com.sirxradar.xrteleport.service;
 
 import com.sirxradar.xrteleport.config.Settings;
+import com.sirxradar.xrteleport.util.Schedulers;
 import com.sirxradar.xrteleport.util.Text;
 import com.sirxradar.xrteleport.xRTeleprt;
 import org.bukkit.Location;
@@ -15,6 +16,9 @@ import java.util.logging.Level;
  * The single place where an entity is actually moved. All policy (cooldowns,
  * warmups, cost, safety) belongs to the coordinator; this service only performs
  * the platform call, records history and emits success feedback.
+ *
+ * <p>Reading the player, leaving a vehicle and calling {@code teleportAsync} all
+ * happen on the region that owns the player, which Folia requires.</p>
  */
 public final class TeleportService {
 
@@ -40,15 +44,27 @@ public final class TeleportService {
             final @NotNull Location destination,
             final @NotNull TeleportContext context
     ) {
+        final CompletableFuture<Boolean> result = new CompletableFuture<>();
+        Schedulers.runFor(this.plugin, player, () -> perform(player, destination, context, result));
+        return result;
+    }
+
+    private void perform(
+            final @NotNull Player player,
+            final @NotNull Location destination,
+            final @NotNull TeleportContext context,
+            final @NotNull CompletableFuture<Boolean> result
+    ) {
         final Location origin = player.getLocation().clone();
         if (player.isInsideVehicle()) {
             player.leaveVehicle();
         }
 
-        return player.teleportAsync(destination, PlayerTeleportEvent.TeleportCause.PLUGIN)
-                .thenApply(success -> {
-                    if (!success) {
-                        return false;
+        player.teleportAsync(destination, PlayerTeleportEvent.TeleportCause.PLUGIN)
+                .thenAccept(success -> Schedulers.runFor(this.plugin, player, () -> {
+                    if (!Boolean.TRUE.equals(success) || !player.isOnline()) {
+                        result.complete(false);
+                        return;
                     }
                     if (context.kind() != TeleportKind.BACK || this.settings.back().recordOnBack()) {
                         this.back.record(player, origin);
@@ -58,12 +74,13 @@ public final class TeleportService {
                             player,
                             Text.p("target", context.targetName())
                     );
-                    return true;
-                })
+                    result.complete(true);
+                }))
                 .exceptionally(exception -> {
                     this.plugin.getLogger().log(Level.WARNING,
                             "Teleport failed for " + player.getName() + " to " + destination, exception);
-                    return false;
+                    result.complete(false);
+                    return null;
                 });
     }
 }

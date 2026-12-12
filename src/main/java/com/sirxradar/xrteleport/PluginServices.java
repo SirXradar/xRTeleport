@@ -21,6 +21,7 @@ import com.sirxradar.xrteleport.service.TeleportService;
 import com.sirxradar.xrteleport.service.WarmupService;
 import com.sirxradar.xrteleport.integration.MetricsService;
 import com.sirxradar.xrteleport.integration.PlaceholderService;
+import com.sirxradar.xrteleport.util.Schedulers;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
@@ -85,6 +86,9 @@ public final class PluginServices {
     }
 
     public void enable() {
+        this.plugin.getLogger().info("Platform: " + (Schedulers.folia()
+                ? "Folia with regionised threading"
+                : "Paper with a single main thread"));
         this.modules.enableAll();
         this.registerListeners();
         this.startAutosave();

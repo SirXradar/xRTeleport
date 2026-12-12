@@ -7,6 +7,7 @@ import com.sirxradar.xrteleport.data.PlayerData;
 import com.sirxradar.xrteleport.data.PlayerDataStore;
 import com.sirxradar.xrteleport.module.XrModule;
 import com.sirxradar.xrteleport.util.Permissions;
+import com.sirxradar.xrteleport.util.Schedulers;
 import com.sirxradar.xrteleport.util.Text;
 import com.sirxradar.xrteleport.xRTeleprt;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
@@ -119,7 +120,7 @@ public final class RequestService implements XrModule {
         }
 
         this.store.loadAsync(offline.getUniqueId()).thenAccept(data ->
-                Bukkit.getGlobalRegionScheduler().execute(this.plugin, () -> {
+                Schedulers.runFor(this.plugin, sender, () -> {
                     if (!sender.isOnline()) {
                         return;
                     }
@@ -338,22 +339,29 @@ public final class RequestService implements XrModule {
 
         final TeleportContext context;
         final Player actor;
-        final org.bukkit.Location destination;
         if (request.type() == TeleportRequest.RequestType.TPA) {
+            // Both players are read on this thread: the target owns it and the
+            // coordinator moves itself to the sender's region.
             actor = sender;
-            destination = target.getLocation().clone();
             context = TeleportContext.of(TeleportKind.TPA, target.getName());
-        } else {
-            actor = target;
-            destination = sender.getLocation().clone();
-            context = TeleportContext.of(TeleportKind.TPA_HERE, sender.getName());
+            this.messages.send(target, "request.accepted-target");
+            this.messages.send(sender, "request.accepted-sender", Text.p("target", target.getName()));
+            this.effects.play("request-accepted", target);
+            this.effects.play("request-accepted", sender);
+            this.coordinator.request(actor, target.getLocation().clone(), context);
+            return true;
         }
 
+        // /tpahere moves the target to the sender, so the sender's location is
+        // captured on the sender's own region.
+        actor = target;
+        context = TeleportContext.of(TeleportKind.TPA_HERE, sender.getName());
         this.messages.send(target, "request.accepted-target");
         this.messages.send(sender, "request.accepted-sender", Text.p("target", target.getName()));
         this.effects.play("request-accepted", target);
         this.effects.play("request-accepted", sender);
-        this.coordinator.request(actor, destination, context);
+        Schedulers.runFor(this.plugin, sender,
+                () -> this.coordinator.request(actor, sender.getLocation().clone(), context));
         return true;
     }
 

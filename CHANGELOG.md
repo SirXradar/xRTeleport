@@ -4,6 +4,22 @@ All notable changes to xRTeleport are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/): a big update adds `0.1.0`, a small fix adds `0.0.1`.
 
+## [1.3.0] - 2026-12-12
+
+### Added
+
+- Full Folia support. The jar is marked `folia-supported: true`, so Folia loads it.
+- A scheduler helper that runs entity work on the player's region, block work on the
+  destination's region and background jobs on the async scheduler, and runs inline
+  when the caller already owns the region.
+- Platform line in `/xrtp debug` and at startup.
+- A README section that explains the Folia threading model and its limits.
+
+### Changed
+
+- Warmups, costs, safe-landing scans and cross-region teleports now hop to the
+  owning region on both Paper and Folia.
+
 ## [1.2.1] - 2026-12-12
 
 ### Changed

@@ -3,6 +3,7 @@ package com.sirxradar.xrteleport.service;
 import com.sirxradar.xrteleport.config.Messages;
 import com.sirxradar.xrteleport.config.ModuleId;
 import com.sirxradar.xrteleport.module.XrModule;
+import com.sirxradar.xrteleport.util.Schedulers;
 import com.sirxradar.xrteleport.xRTeleprt;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -97,6 +98,15 @@ public final class EffectsService implements XrModule {
         if (profile == null) {
             return;
         }
+        // Particles and location reads belong to the player's region on Folia.
+        Schedulers.runFor(this.plugin, player, () -> playNow(profile, player, resolvers));
+    }
+
+    private void playNow(
+            final @NotNull EffectProfile profile,
+            final @NotNull Player player,
+            final @NotNull TagResolver... resolvers
+    ) {
         final Location location = player.getLocation();
 
         if (profile.sound() != null && !profile.sound().isBlank()) {
