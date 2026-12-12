@@ -4,6 +4,15 @@ All notable changes to xRTeleport are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/): a big update adds `0.1.0`, a small fix adds `0.0.1`.
 
+## [1.2.0] - 2026-12-12
+
+### Added
+
+- bStats integration, bundled and relocated inside the jar. It stays inactive until a
+  plugin id is set in `integrations.bstats.plugin-id`.
+- Three custom charts: `enabled_modules`, `notification_mode` and `warmup_seconds`.
+- A README section that explains how to register the plugin and read the charts.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

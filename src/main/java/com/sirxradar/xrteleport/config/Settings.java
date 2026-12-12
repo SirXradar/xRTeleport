@@ -33,6 +33,7 @@ public final class Settings {
     private volatile Back back = new Back(5, true, false, true, true);
     private volatile Storage storage = new Storage(300, 300);
     private volatile Dialogs dialogs = new Dialogs(true, true);
+    private volatile Metrics metrics = new Metrics(true, 0);
     private volatile Set<String> blockedWorlds = Collections.emptySet();
 
     public Settings(final @NotNull xRTeleprt plugin) {
@@ -111,6 +112,11 @@ public final class Settings {
                 config.getBoolean("dialogs.incoming-request", true),
                 config.getBoolean("dialogs.request-picker", true)
         );
+
+        this.metrics = new Metrics(
+                config.getBoolean("integrations.bstats.enabled", true),
+                Math.max(0, config.getInt("integrations.bstats.plugin-id", 0))
+        );
     }
 
     public boolean moduleEnabled(final @NotNull ModuleId module) {
@@ -151,6 +157,10 @@ public final class Settings {
 
     public Dialogs dialogs() {
         return this.dialogs;
+    }
+
+    public Metrics metrics() {
+        return this.metrics;
     }
 
     private static <E extends Enum<E>> E enumValue(
@@ -262,5 +272,14 @@ public final class Settings {
     }
 
     public record Dialogs(boolean incomingRequest, boolean requestPicker) {
+    }
+
+    /**
+     * Anonymous usage statistics.
+     *
+     * @param pluginId the numeric plugin id from https://bstats.org, or 0 when
+     *                 the plugin has not been registered there yet
+     */
+    public record Metrics(boolean enabled, int pluginId) {
     }
 }

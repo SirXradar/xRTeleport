@@ -1,5 +1,6 @@
 plugins {
     java
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "com.sirxradar"
@@ -25,6 +26,9 @@ dependencies {
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") {
         exclude(group = "org.bukkit", module = "bukkit")
     }
+
+    // bStats is bundled and relocated so it never clashes with another plugin.
+    implementation("org.bstats:bstats-bukkit:3.2.1")
 }
 
 tasks {
@@ -42,7 +46,16 @@ tasks {
         options.compilerArgs.addAll(listOf("-Xlint:all", "-Xlint:-serial", "-Xlint:-processing"))
     }
 
-    jar {
+    shadowJar {
         archiveFileName = "xRTeleport-${project.version}.jar"
+        relocate("org.bstats", "com.sirxradar.xrteleport.lib.bstats")
+    }
+
+    jar {
+        enabled = false
+    }
+
+    build {
+        dependsOn(shadowJar)
     }
 }

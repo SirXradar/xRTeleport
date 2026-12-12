@@ -19,6 +19,7 @@ import com.sirxradar.xrteleport.service.SafetyService;
 import com.sirxradar.xrteleport.service.TeleportCoordinator;
 import com.sirxradar.xrteleport.service.TeleportService;
 import com.sirxradar.xrteleport.service.WarmupService;
+import com.sirxradar.xrteleport.integration.MetricsService;
 import com.sirxradar.xrteleport.integration.PlaceholderService;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.Bukkit;
@@ -49,6 +50,7 @@ public final class PluginServices {
     private final RequestService requests;
     private final DialogService dialogs;
     private final PlaceholderService placeholders;
+    private final MetricsService metrics;
     private final CommandRegistrar commands;
 
     private volatile ScheduledTask autosaveTask;
@@ -78,6 +80,7 @@ public final class PluginServices {
         this.placeholders = this.modules.register(new PlaceholderService(plugin, requests, back,
                 cooldowns, warmups, store));
 
+        this.metrics = new MetricsService(plugin, settings, modules);
         this.commands = new CommandRegistrar(this);
     }
 
@@ -85,6 +88,7 @@ public final class PluginServices {
         this.modules.enableAll();
         this.registerListeners();
         this.startAutosave();
+        this.metrics.start();
     }
 
     /**
@@ -105,6 +109,7 @@ public final class PluginServices {
 
     public void shutdown() {
         stopAutosave();
+        this.metrics.shutdown();
         this.modules.disableAll();
         this.store.flush();
     }

@@ -22,6 +22,7 @@ works on survival, SMP, skyblock and hub servers.
 | Commands | 15, plus two aliases |
 | Modules | 9, each switchable |
 | Optional plugins | Vault, PlaceholderAPI |
+| Metrics | bStats (off until a plugin id is set) |
 | License | MIT |
 
 ---
@@ -107,7 +108,7 @@ Optional: install **Vault** with an economy provider for costs and **Placeholder
 ./gradlew build
 ```
 
-The jar is written to `build/libs/xRTeleport-<version>.jar`. No external libraries are bundled, so there is nothing to relocate.
+The jar is written to `build/libs/xRTeleport-<version>.jar`. The only bundled library is bStats, and its packages are relocated into `com.sirxradar.xrteleport.lib` so they never clash with another plugin.
 
 ---
 
@@ -278,6 +279,49 @@ Yes, through Vault. Without Vault the cost is skipped and nothing is charged.
 **Can I change every message?**
 Yes. Messages are MiniMessage, so gradients, hover text, click actions, fonts, sprites
 and player heads all work.
+
+---
+
+## Metrics and charts (bStats)
+
+xRTeleport bundles [bStats](https://bstats.org), the standard statistics service for
+Minecraft plugins. It sends anonymous totals only: server count, player count, server
+software, Java version, country and the charts below. No names, UUIDs, IPs or chats.
+
+**Default charts** appear on the plugin page as soon as servers report: servers, players,
+software, Java version and countries. There is nothing to code for these.
+
+**Custom charts** built into the jar:
+
+| Chart id | Type | Values |
+| --- | --- | --- |
+| `enabled_modules` | Advanced pie | Which modules each server keeps on |
+| `notification_mode` | Simple pie | `CHAT`, `DIALOG`, `BOTH`, `NONE` |
+| `warmup_seconds` | Simple pie | `disabled`, `1-3s`, `4-6s`, `7s+` |
+
+### Turn it on
+
+1. Sign in at [bstats.org](https://bstats.org) with GitHub.
+2. Choose **Add Plugin**, enter `xRTeleport` and your GitHub repository, and save.
+3. Copy the numeric **plugin id** from the page URL or the plugin settings.
+4. Put it in `config.yml`:
+
+```yaml
+integrations:
+  bstats:
+    enabled: true
+    plugin-id: 12345   # your number, not this example
+```
+
+5. Restart the server. The log prints `bStats enabled with plugin id 12345.`
+6. Open the plugin page after an hour. The charts fill in as servers send data.
+
+While `plugin-id` is `0`, the plugin logs a hint and sends nothing. That placeholder
+keeps forks from reporting into the original page.
+
+Server owners can switch off all bStats plugins at once in `plugins/bStats/config.yml`,
+or only this one with `integrations.bstats.enabled: false`. A plugin-id change needs a
+restart, because the charts are registered once at enable.
 
 ---
 
