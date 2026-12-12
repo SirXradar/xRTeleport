@@ -2,6 +2,7 @@
 
 A modular teleportation suite for Paper 1.21.x, built around modern Paper APIs: Brigadier, Adventure, native dialogs, the entity scheduler, and asynchronous chunk loading.
 
+[![Build](https://github.com/SirXradar/xRTeleport/actions/workflows/build.yml/badge.svg)](https://github.com/SirXradar/xRTeleport/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/SirXradar/xRTeleport?style=flat-square&label=release)](https://github.com/SirXradar/xRTeleport/releases/latest)
 ![Paper](https://img.shields.io/badge/Paper-1.21.x-2f6fed?style=flat-square)
 ![Java](https://img.shields.io/badge/Java-25-f89820?style=flat-square)
