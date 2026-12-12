@@ -364,6 +364,16 @@ gh release delete v1.0.1 --yes --cleanup-tag
 
 ---
 
+## Live metrics
+
+[![bStats chart for xRTeleport](https://bstats.org/signatures/bukkit/xRTeleport.svg)](https://bstats.org/plugin/bukkit/xRTeleport)
+
+Servers, players and versions reported by servers that keep bStats on. The chart
+updates about once a day, and the full breakdown is on the
+[bStats page](https://bstats.org/plugin/bukkit/xRTeleport).
+
+---
+
 ## License
 
 MIT © 2026 SirXradar. See [LICENSE](LICENSE).
